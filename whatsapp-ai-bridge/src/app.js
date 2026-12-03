@@ -110,6 +110,7 @@ export function createApp({ config, agent, whatsapp, mcpEnabled = false }) {
       return send(res, 413, 'Payload too large');
     }
     if (!verifySignature(raw, req.headers['x-hub-signature-256'], config.whatsapp.appSecret)) {
+      console.warn('[app] webhook rejected: invalid signature (check WHATSAPP_APP_SECRET)');
       return send(res, 401, 'Invalid signature');
     }
     let payload;

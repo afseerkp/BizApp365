@@ -45,7 +45,7 @@ export function createAgent({ config, mcp, fetchImpl = fetch }) {
     async reply({ history, userText, userId, userName, attachments }) {
       const { tools, sender } = mcp.toolsFor ? await mcp.toolsFor(userId) : { tools: await mcp.listTools(), sender: null };
       const context = [
-        `Today is ${new Date().toISOString().slice(0, 10)}.`,
+        `Today is ${todayText()}. A month or date without a year means the most recent one up to today, never an earlier year.`,
         userId ? `Sender WhatsApp number: +${userId}.` : '',
         userName ? `Sender name on WhatsApp: ${userName}.` : '',
         sender ? senderContext(sender) : '',
@@ -111,4 +111,11 @@ export function senderContext(sender) {
     default:
       return 'The sender is not registered with the company: answer general questions only (products, prices, contact details).';
   }
+}
+
+/** Today's date for the model, e.g. "Saturday, 2026-11-28" (server local time). */
+function todayText(now = new Date()) {
+  const pad = (n) => String(n).padStart(2, '0');
+  const weekday = now.toLocaleDateString('en-US', { weekday: 'long' });
+  return `${weekday}, ${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
 }
