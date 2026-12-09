@@ -1,4 +1,0 @@
-node_modules
-.env
-docker-compose.override.yml
-chat-files/
